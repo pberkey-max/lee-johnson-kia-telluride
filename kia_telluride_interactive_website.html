@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee Johnson Kia – Telluride Interactive Experience</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --accent: #c8102e; /* Kia Red */
+      --accent2: #ffffff;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: radial-gradient(circle at top, #020617, #020617 40%, #0f172a);
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(2,6,23,0.8);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 0.45rem 1.1rem;
+      margin-left: 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    nav button.active,
+    nav button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
+    }
+
+    main {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section { display: none; animation: fadeIn 0.5s ease; }
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h2 { font-size: 2.6rem; margin-top: 0; }
+
+    .hero p { color: var(--muted); line-height: 1.6; }
+
+    .hero img {
+      width: 100%;
+      border-radius: 1.25rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .card {
+      background: linear-gradient(180deg, #020617, #0f172a);
+      border: 1px solid #1e293b;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(34,197,94,0.15);
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .spec {
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #1e293b;
+      background: rgba(15,23,42,0.7);
+    }
+
+    .spec h4 { margin: 0 0 0.25rem; color: var(--accent2); }
+
+    .trim-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .trim-select button {
+      border: 1px solid #334155;
+      background: transparent;
+      color: var(--text);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .trim-select button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 1rem;
+    }
+
+    .modal.active { display: flex; }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lee Johnson Kia</h1>
+  <nav>
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="specs">Trims</button>
+    <button data-tab="gallery">Gallery</button>
+  </nav>
+</header>
+
+<main>
+
+  <section id="overview" class="active">
+    <div class="hero">
+      <div>
+        <span class="badge">Lee Johnson Kia • Authorized Dealer</span>
+        <h2>The Kia Telluride at Lee Johnson Kia</h2>
+        <p>
+          At Lee Johnson Kia, the Telluride represents the perfect balance of rugged performance and refined comfort. From daily driving to weekend adventures, this three-row SUV delivers confidence with advanced safety, premium materials, and powerful V6 performance.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c9?auto=format&fit=crop&w=1400&q=80" alt="Kia Telluride" />
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="card">
+      <h2>Trim Comparison</h2>
+      <div class="trim-select">
+        <button class="active" data-trim="lx">LX</button>
+        <button data-trim="s">S</button>
+        <button data-trim="ex">EX</button>
+        <button data-trim="sx">SX</button>
+      </div>
+      <div id="trimSpecs" class="specs"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="card">
+      <h2>Design & Interior</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1b?auto=format&fit=crop&w=900&q=80" />
+        <img src="https://images.unsplash.com/photo-1619767886887-39a76e2ee511?auto=format&fit=crop&w=900&q=80" />
+        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80" />
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal"><img /></div>
+
+<footer>
+  © Lee Johnson Kia • Interactive Telluride Showcase
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('nav button');
+  const sections = document.querySelectorAll('main section');
+
+  buttons.forEach(btn => {
+    btn.onclick = () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  const trims = {
+    lx: ['3.8L V6 Engine', '291 Horsepower', 'FWD / AWD', '8-Passenger Seating'],
+    s: ['LX Features', '20-inch Wheels', 'Sunroof', 'Heated Front Seats'],
+    ex: ['Leather Seating', 'Ventilated Seats', 'Premium Audio', 'Power Liftgate'],
+    sx: ['All EX Features', 'Dual Sunroofs', 'Heads-Up Display', 'Nappa Leather']
+  };
+
+  const trimButtons = document.querySelectorAll('.trim-select button');
+  const trimSpecs = document.getElementById('trimSpecs');
+
+  function renderTrim(trim) {
+    trimSpecs.innerHTML = trims[trim].map(s => `<div class="spec">${s}</div>`).join('');
+  }
+
+  trimButtons.forEach(btn => {
+    btn.onclick = () => {
+      trimButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTrim(btn.dataset.trim);
+    };
+  });
+
+  renderTrim('lx');
+
+  const modal = document.getElementById('modal');
+  const modalImg = modal.querySelector('img');
+
+  document.querySelectorAll('.gallery img').forEach(img => {
+    img.onclick = () => {
+      modalImg.src = img.src;
+      modal.classList.add('active');
+    };
+  });
+
+  modal.onclick = () => modal.classList.remove('active');
+</script>
+
+</body>
+</html>
